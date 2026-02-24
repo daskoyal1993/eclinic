@@ -1,31 +1,39 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Question;
+use App\Repositories\Question\QuestionRepositoryInterface;
 use Illuminate\Http\Request;
 
 class DoctorController extends Controller
 {
-    public function index() {
-    $questions = Question::where('status','pending')->latest()->get();
-    return view('doctor.questions', compact('questions'));
-    }
-    public function show($id) {
-    $question = Question::findOrFail($id);
-    return view('doctor.show', compact('question'));
-    }
+    public function __construct(private QuestionRepositoryInterface $questionrepository) {}
 
-    // Doctor adds prescription
-    public function prescribe(Request $request, $id)
+    //show approved paitents..
+    public function patients() {
+        $patients = $this->questionrepository->getApprovedPatients();
+        return view('doctor.patients',compact('patients'));
+    }
+    // Prescription upload page
+    public function prescriptionForm($id)
     {
-        $question = Question::findOrFail($id);
+        $question = $this->questionrepository->find($id);
 
-        $question->update([
-            'status' => 'reviewed',
-        ]);
-
-        // We will create prescription table next
-        return redirect('/doctor/questions')
-                ->with('success', 'Prescription added successfully.');
+        return view('doctor.prescription', compact('question'));
     }
+    //prescription upload page...
+
+
+    //save prescription image..
+    public function storePrescription(Request $request , $id) {
+
+        $request->validate([
+            'prescription_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+        $path = $request->file('prescription_image')->store('prescriptions', 'public');
+        $this->questionrepository->updatePrescription($id, $path);
+        return back()->with('success', 'Prescription uploaded successfully');
+
+    }
+
+
 }

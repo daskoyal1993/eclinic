@@ -9,8 +9,8 @@ return [
 
     'doctor' => [
         ['name' => 'Dashboard', 'route' => '/dashboard'],
-        ['name' => 'Patient Questions', 'route' => '/questions'],
-        ['name' => 'Prescriptions', 'route' => '/prescriptions'],
+        ['name' => 'Patient Questions', 'route' => '/doctor/patients'],
+        //['name' => 'Prescriptions', 'route' => '/doctor/prescriptions'],
     ],
 
     'user' => [

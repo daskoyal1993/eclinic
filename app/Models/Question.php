@@ -11,7 +11,9 @@ class Question extends Model
         'symptoms',
         'current_medications',
         'description',
-        'answers'
+        'answers',
+        'status',
+        'prescription_image',
     ];
 
     public function user() {

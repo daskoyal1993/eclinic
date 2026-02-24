@@ -5,7 +5,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-
+@include('layouts.header')
 <div class="container mt-5">
     <div class="card shadow col-md-6 mx-auto">
         <div class="card-body">

@@ -11,9 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
-            $table->json('answers')->nullable()->after('user_id');
-        });
+        if (!Schema::hasTable('questions')) {
+            return;
+        }
+
+        if (!Schema::hasColumn('questions', 'answers')) {
+            Schema::table('questions', function (Blueprint $table) {
+                $table->json('answers')->nullable()->after('user_id');
+            });
+        }
     }
 
     /**
@@ -21,8 +27,14 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
-            $table->dropColumn('answers');
-        });
+        if (!Schema::hasTable('questions')) {
+            return;
+        }
+
+        if (Schema::hasColumn('questions', 'answers')) {
+            Schema::table('questions', function (Blueprint $table) {
+                $table->dropColumn('answers');
+            });
+        }
     }
 };
