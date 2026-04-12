@@ -38,10 +38,8 @@ class ProfileController extends Controller
     // ⭐ NEW
     public function myPrescriptions()
     {
-        $question = $this->questionRepository
-            ->getByUser(Auth::id());
+        $question = $this->questionRepository->getByUser(Auth::id());
 
-        return view('profile.prescriptions',
-            compact('question'));
+        return view('profile.prescriptions',compact('question'));
     }
 }

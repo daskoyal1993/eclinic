@@ -19,7 +19,7 @@
     @foreach($patients as $patient)
 
         @php
-            $answers = json_decode($patient->answers, true);
+            $answers = $patient->answers;
         @endphp
 
         <tr>
@@ -34,8 +34,8 @@
             <td>{{ $answers['weight'] ?? '' }}</td>
 
             <td>
-                <a href="/doctor/prescription/{{ $patient->id }}"
-                   class="btn btn-primary btn-sm">
+                <a href="{{ route('doctor.prescription.form', $patient->id) }}" class="btn btn-primary btn-sm">
+
                     Assign Prescription
                 </a>
             </td>

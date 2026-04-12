@@ -8,7 +8,7 @@
 
 @foreach($menus as $menu)
     <li class="nav-item mb-2">
-        <a href="{{ $menu['route'] }}" class="nav-link text-white">
+        <a href="{{ route($menu['route']) }}" class="nav-link text-white">
             {{ $menu['name'] }}
         </a>
     </li>
@@ -18,7 +18,7 @@
 
 <hr>
 
-<form method="POST" action="/logout">
+<form method="POST" action="{{ route('logout') }}">
     @csrf
     <button class="btn btn-danger w-100">Logout</button>
 </form>

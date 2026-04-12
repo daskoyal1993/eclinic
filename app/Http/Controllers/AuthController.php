@@ -28,23 +28,28 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role,
         ]);
-
         Auth::login($user);
+        // save question from qualification flow
+        $this->saveQualificationQuestion();
         return $this->redirectByRole($user);
-    }
+     }
 
     public function showLogin() {
         return view('auth.login');
     }
 
-    public function login(Request $request){
-       $credentials = $request->only('email','password');
 
-       if(Auth::attempt($credentials)) {
-        $user = Auth::user();
-        return $this->redirectByRole($user);
-       }
-       return back()->with('error','Invalid credentials');
+    public function login(Request $request)
+    {
+        $credentials = $request->only('email','password');
+        if(Auth::attempt($credentials)) {
+            $user = Auth::user();
+            // save question if coming from qualification flow
+            $this->saveQualificationQuestion();
+            return $this->redirectByRole($user);
+        }
+
+        return back()->with('error','Invalid credentials');
     }
 
     public function logout() {
@@ -52,6 +57,7 @@ class AuthController extends Controller
         return redirect('/login');
     }
 
+    //...Helper function...
     private function redirectByRole($user)
     {
         if ($user->role == 'admin') {
@@ -60,6 +66,21 @@ class AuthController extends Controller
             return redirect('/dashboard');
         } else {
             return redirect('/dashboard');
+        }
+    }
+    private function saveQualificationQuestion()
+    {
+        if(session()->has('qualification.answers')) {
+
+            $answers = session('qualification.answers');
+            //dd($answers);
+
+            auth()->user()->questions()->create([
+                'answers' => $answers
+            ]);
+
+            // clear session after saving
+            session()->forget('qualification');
         }
     }
 

@@ -50,39 +50,44 @@ class QualificationController extends Controller
 
     // Store Basic Info
     public function storeBasicInfo(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6',
-        ]);
+        {
+            $request->validate([
+                'name' => 'required',
+                'email' => 'required|email',
+                'password' => 'required|min:6',
+            ]);
 
-        // Get step 1 answers from session
-        $answers = session('qualification.answers');
+            // Step 1 answers
+            $answers = session('qualification.answers');
 
-        // ===============================
-        // UPDATED PART (Repository Pattern)
-        // ===============================
+            // Save basic info
+            session(['basic_info' => $request->all()]);
 
-        // Create user using repository
-        $user = $this->userRepo->createFromQualification([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => $request->password,
-        ]);
+            // Check existing user
+            $user = User::where('email', $request->email)->first();
 
-        // Create question using repository
-        $this->questionRepository->createFromQualification(
-            $answers,
-            $user->id
-        );
+            if ($user) {
+                return redirect()
+                    ->route('login')
+                    ->with('message', 'Account already exists. Please login.');
+            }
 
-        // ===============================
+            // Create user
+            $user = $this->userRepo->createFromQualification([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => $request->password,
+            ]);
 
-        // Clear session
-        session()->forget('qualification');
+            // Create question
+            $this->questionRepository->createFromQualification(
+                $answers,
+                $user->id
+            );
 
-        return redirect('/login')
-                ->with('success', 'Account created successfully. Please login.');
-    }
+            // Clear session
+            session()->forget('qualification');
+
+            return redirect()->route('login')->with('success', 'Account created successfully. Please login.');
+        }
 }

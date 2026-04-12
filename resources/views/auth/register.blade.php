@@ -12,7 +12,7 @@
 
             <h3 class="text-center mb-4">Register</h3>
 
-            <form method="POST" action="/register">
+            <form method="POST" action="{{ route('register.store') }}">
                 @csrf
 
                 @if($errors->any())
@@ -51,7 +51,7 @@
                 <button class="btn btn-primary w-100">Register</button>
 
                 <div class="mt-3 text-center">
-                    <a href="/login">Already have account?</a>
+                    <a href="{{ url('/login') }}">Already have account?</a>
                 </div>
             </form>
 

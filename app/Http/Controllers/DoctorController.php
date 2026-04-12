@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Repositories\Question\QuestionRepositoryInterface;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class DoctorController extends Controller
 {
@@ -31,6 +32,10 @@ class DoctorController extends Controller
         ]);
         $path = $request->file('prescription_image')->store('prescriptions', 'public');
         $this->questionrepository->updatePrescription($id, $path);
+        Log::info('Prescription uploaded', [
+            'doctor_id' => auth()->id(),
+            'question_id' => $id
+        ]);
         return back()->with('success', 'Prescription uploaded successfully');
 
     }

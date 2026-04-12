@@ -12,7 +12,8 @@
 
             <h4 class="mb-4">Step 1: Health Questions</h4>
 
-            <form method="POST" action="/qualify/step-one">
+
+            <form method="POST" action="{{ url('/qualify/step-one') }}">
                 @csrf
 
                 @if($errors->any())

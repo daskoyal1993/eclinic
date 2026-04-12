@@ -28,7 +28,8 @@
                 </div>
             @endif
 
-            <form method="POST" action="/login">
+            <form method="POST" action="{{ url('/login') }}">
+
                 @csrf
 
                 <div class="mb-3">
@@ -44,7 +45,7 @@
                 <button class="btn btn-success w-100">Login</button>
 
                 <div class="mt-3 text-center">
-                    <a href="/register">Create account</a>
+                    <a href="{{ url('/register') }}">Create account</a>
                 </div>
             </form>
 

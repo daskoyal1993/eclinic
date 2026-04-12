@@ -11,6 +11,7 @@ use App\Repositories\Question\QuestionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
+
     /**
      * Register any application services.
      */

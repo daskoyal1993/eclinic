@@ -17,7 +17,7 @@ class QuestionRepository implements QuestionRepositoryInterface
     {
         return $this->model->create([
             'user_id' => $userId,
-            'answers' => json_encode($data),
+            'answers' => $data,
             'status' => 'pending',
         ]);
     }
@@ -25,10 +25,15 @@ class QuestionRepository implements QuestionRepositoryInterface
     // Get latest question of logged user
     public function getByUser(int $userId)
     {
+        return $this->model ->where('user_id', $userId) ->latest() ->first();
+    }
+    //...get all questions answered by the user list..
+     public function getByUserAllQuestion(int $userId)
+    {
         return $this->model
             ->where('user_id', $userId)
             ->latest()
-            ->first();
+            ->get();
     }
 
     // Update existing question
@@ -36,6 +41,15 @@ class QuestionRepository implements QuestionRepositoryInterface
     {
         return $question->update($data);
 
+    }
+
+    //...
+    public function getQuestionByUSerId(int $id) {
+        return $this->model->where('id', $id)->latest()->get();
+
+    }
+    public function findById(int $id) {
+        return $this->model->findOrFail($id);
     }
 
     //..for admin dashboard....
@@ -46,7 +60,8 @@ class QuestionRepository implements QuestionRepositoryInterface
     public function approve($id){
         $question = $this->model->findOrFail($id);
         $question->update([
-            'status' =>'approved'
+            'status' =>'approved',
+            'approved_at' => now(),
         ]);
         return $question;
     }
@@ -64,6 +79,8 @@ class QuestionRepository implements QuestionRepositoryInterface
         $question = $this->model->findOrFail($id);
         $question->update([
             'prescription_image' => $path,
+            'status' => 'prescribed',
+            'prescribed_at' => now(),
         ]);
         return $question;
     }

@@ -13,7 +13,7 @@
             </div>
         @endif
 
-        <form method="POST" action="/profile/update">
+        <form method="POST" action="{{ route('profile.update') }}">
             @csrf
 
             <div class="mb-3">

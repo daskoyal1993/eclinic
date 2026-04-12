@@ -7,7 +7,7 @@
 
         <h4>Health Questionnaire</h4>
 
-        <form method="POST" action="/questions/store">
+        <form method="POST" action="{{ route('questions.store') }}">
             @csrf
 
             @if($errors->any())

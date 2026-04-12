@@ -20,4 +20,9 @@ class UserRepository implements UserRepositoryInterface
             'role' => 'user',
         ]);
     }
+
+    public function findByEmail(string $email): ?User
+    {
+        return $this->model->where('email', $email)->first();
+    }
 }

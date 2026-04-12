@@ -8,7 +8,7 @@
         <h4>Assign Prescription</h4>
 
         @php
-            $answers = json_decode($question->answers, true);
+            $answers = $question->answers;
         @endphp
 
         <!-- Patient Info -->
@@ -38,11 +38,12 @@
         </div>
 
         <!-- Upload Prescription -->
-        <form method="POST"
-              action="/doctor/prescription/{{ $question->id }}"
-              enctype="multipart/form-data">
 
-            @csrf
+        <form method="POST"
+              action="{{ route('doctor.prescription.store', $question->id) }}"
+               enctype="multipart/form-data">
+             @csrf
+
 
             <div class="mb-3">
                 <label>Upload Prescription Image</label>
